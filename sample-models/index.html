@@ -133,7 +133,7 @@ h2 { margin: 32px 0 12px; font-size: 22px; font-weight: 700; }
         <button class="again" id="again">Start again</button>
     </section>
 
-    <section class="practice">
+    <section class="practice" id="practice">
         <h2>Not scored: write these in your copybook</h2>
         <p class="hint">The story questions and the paragraphs have no single right answer a computer can mark, so they are not counted in your score. Write them on paper and give them to Mr / Ali Atef.</p>
         <h3>Section 3 &middot; Questions about the story</h3>
@@ -229,7 +229,7 @@ function scoreText() {
     const total = QS.length, right = rightCount(), percent = Math.round((right / total) * 100);
     return 'Mr / Ali Atef - Choose questions exam, أسئلة النماذج الاسترشادية (' + total + ' questions)\nStudent: ' + (name.trim() || 'No name') + '\nScore: ' + right + ' of ' + total + ' (' + percent + '%)';
 }
-function show(section) { ['start', 'quiz', 'done'].forEach((id) => { $(id).hidden = id !== section; }); }
+function show(section) { ['start', 'quiz', 'done'].forEach((id) => { $(id).hidden = id !== section; }); const pr = $('practice'); if (pr) pr.hidden = section === 'quiz'; }
 
 function renderQuiz() {
     const q = QS[index];
